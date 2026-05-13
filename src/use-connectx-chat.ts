@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState, useCallback } from 'react'
 import { setupSDKHelpers } from './sdk-helpers'
 import type { ChatStatus } from './types'
