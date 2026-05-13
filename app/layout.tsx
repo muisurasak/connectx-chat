@@ -4,7 +4,7 @@ import { ConnectXChat } from '@/src/connectx-chat'
 import { DefaultFabIcon } from '@/src/default-fab-icon'
 
 export const metadata: Metadata = {
-  title: 'ConnectX Chat Demo',
+  title: 'Chat Demo',
 }
 
 const orgId = process.env.NEXT_PUBLIC_CONNECTX_ORG_ID ?? ''
