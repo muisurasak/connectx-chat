@@ -6,6 +6,7 @@ import type { ChatStatus } from './types'
 
 interface UseConnectXChatOptions {
   enabled?: boolean
+  sdkUrl?: string
   onSDKReady?: () => void
 }
 
@@ -16,7 +17,7 @@ interface UseConnectXChatReturn {
 }
 
 export function useConnectXChat(options: UseConnectXChatOptions = {}): UseConnectXChatReturn {
-  const { enabled = true, onSDKReady } = options
+  const { enabled = true, sdkUrl, onSDKReady } = options
   const [status, setStatus] = useState<ChatStatus>('loading')
   const [isOpen, setIsOpen] = useState(false)
 
@@ -27,8 +28,18 @@ export function useConnectXChat(options: UseConnectXChatOptions = {}): UseConnec
     } catch (err) {
       console.error('[ConnectXChat] Failed to setup SDK helpers:', err)
       setTimeout(() => setStatus('error'), 0)
+      return
     }
-  }, [enabled])
+
+    // โหลด SDK หลัง helpers พร้อม — ป้องกัน document.currentScript เป็น null
+    if (sdkUrl && !document.getElementById('connectx-sdk')) {
+      const script = document.createElement('script')
+      script.id = 'connectx-sdk'
+      script.src = sdkUrl
+      script.async = true
+      document.head.appendChild(script)
+    }
+  }, [enabled, sdkUrl])
 
   useEffect(() => {
     if (!enabled) return

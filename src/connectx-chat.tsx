@@ -1,6 +1,5 @@
 'use client'
 
-import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { useConnectXChat } from './use-connectx-chat'
@@ -27,8 +26,11 @@ export function ConnectXChat({
   const pathname = usePathname()
   const hidden = hiddenRoutes.some((route) => pathname.includes(route))
 
+  const sdkUrl = `https://app.connect-x.tech/connectx/api/liveChatSdk.min.js?orgId=${orgId}&channelId=${channelId}`
+
   const { status, isOpen, toggleChat } = useConnectXChat({
     enabled: !hidden,
+    sdkUrl,
     onSDKReady,
   })
 
@@ -132,11 +134,8 @@ export function ConnectXChat({
 
   if (hidden) return null
 
-  const sdkUrl = `https://app.connect-x.tech/connectx/api/liveChatSdk.min.js?orgId=${orgId}&channelId=${channelId}`
-
   return (
     <>
-      <Script id="connectx-sdk" strategy="afterInteractive" src={sdkUrl} />
       {status !== 'disabled' && status !== 'error' && (
         <button
           onClick={toggleChat}
