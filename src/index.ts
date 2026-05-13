@@ -1,5 +1,4 @@
-export { ConnectXChat } from './connectx-chat'
 export { ConnectXChatScript } from './connectx-chat-script'
+export { ConnectXChat } from './connectx-chat'
 export { useConnectXChat } from './use-connectx-chat'
-export { DefaultFabIcon } from './default-fab-icon'
-export type { ConnectXChatProps, ConnectXConfig, ChatStatus } from './types'
+export type { ConnectXConfig, ChatStatus } from './types'
