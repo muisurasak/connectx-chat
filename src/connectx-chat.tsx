@@ -26,11 +26,8 @@ export function ConnectXChat({
   const pathname = usePathname()
   const hidden = hiddenRoutes.some((route) => pathname.includes(route))
 
-  const sdkUrl = `https://app.connect-x.tech/connectx/api/liveChatSdk.min.js?orgId=${orgId}&channelId=${channelId}`
-
   const { status, isOpen, toggleChat } = useConnectXChat({
     enabled: !hidden,
-    sdkUrl,
     onSDKReady,
   })
 

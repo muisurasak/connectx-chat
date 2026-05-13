@@ -1,12 +1,10 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { setupSDKHelpers } from './sdk-helpers'
 import type { ChatStatus } from './types'
 
 interface UseConnectXChatOptions {
   enabled?: boolean
-  sdkUrl?: string
   onSDKReady?: () => void
 }
 
@@ -17,42 +15,23 @@ interface UseConnectXChatReturn {
 }
 
 export function useConnectXChat(options: UseConnectXChatOptions = {}): UseConnectXChatReturn {
-  const { enabled = true, sdkUrl, onSDKReady } = options
+  const { enabled = true, onSDKReady } = options
   const [status, setStatus] = useState<ChatStatus>('loading')
   const [isOpen, setIsOpen] = useState(false)
 
-  useEffect(() => {
-    if (!enabled) return
-    try {
-      setupSDKHelpers()
-    } catch (err) {
-      console.error('[ConnectXChat] Failed to setup SDK helpers:', err)
-      setTimeout(() => setStatus('error'), 0)
-      return
-    }
-
-    // โหลด SDK หลัง helpers พร้อม — ป้องกัน document.currentScript เป็น null
-    if (sdkUrl && !document.getElementById('connectx-sdk')) {
-      const script = document.createElement('script')
-      script.id = 'connectx-sdk'
-      script.src = sdkUrl
-      script.async = true
-      document.head.appendChild(script)
-    }
-  }, [enabled, sdkUrl])
-
+  // Poll until window.cxToggleFab is ready (set by SDK after full init)
   useEffect(() => {
     if (!enabled) return
 
-    const checkSDK = () => {
+    const check = () => {
       if (window.cxToggleFab) {
         setStatus('ready')
       } else if (status === 'loading') {
-        setTimeout(checkSDK, 100)
+        setTimeout(check, 100)
       }
     }
 
-    if (status === 'loading') checkSDK()
+    if (status === 'loading') check()
   }, [status, enabled])
 
   useEffect(() => {
