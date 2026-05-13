@@ -6,7 +6,7 @@
 
 import { ConnectXChat } from '../../src'
 import { upsertLiveChatCustomer } from './upsert-customer'
-import { useAuthStore } from '@/store/auth-store' // ปรับตาม project
+// import { useAuthStore } from '@/store/auth-store'  ← ปรับตาม auth store ของ project
 
 // Robot FAB icon (Figma node 1227-100637)
 function RobotIcon() {
@@ -35,13 +35,12 @@ const HIDDEN_ROUTES = ['/staff-chat', '/live-chat']
 const ORG_ID = process.env.NEXT_PUBLIC_CONNECTX_ORG_ID ?? ''
 const CHANNEL_ID = process.env.NEXT_PUBLIC_CONNECTX_CHANNEL_ID ?? ''
 
-export function IEATLiveChat() {
-  const { user } = useAuthStore()
+// ตัวอย่าง: ดึง user จาก auth store ของ project แล้วส่งให้ upsertLiveChatCustomer
+// const { user } = useAuthStore()
 
+export function IEATLiveChat() {
   const handleSDKReady = () => {
-    if (user) {
-      upsertLiveChatCustomer(user, ORG_ID, CHANNEL_ID)
-    }
+    // upsertLiveChatCustomer(user, ORG_ID, CHANNEL_ID)
   }
 
   return (
